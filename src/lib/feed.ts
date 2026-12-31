@@ -15,13 +15,16 @@ export async function buildFeed(topics: string[]): Promise<FeedResponse> {
   const key = normaliseTopics(topics);
   const active = providers.filter((provider) => provider.isConfigured());
   const results = await Promise.allSettled(active.map((provider) => fetchCached(provider, key)));
+  const lists = results.map((result) => (result.status === "fulfilled" ? result.value.items : []));
+  const items = mergeItems(lists, topics, Date.now());
 
   const sources = providers.map((provider): SourceStatus => {
     const { platform } = provider;
     const result = results[active.indexOf(provider)];
     if (!result) return { platform, state: "not_configured", count: 0 };
     if (result.status === "fulfilled") {
-      return { platform, state: "ok", count: result.value.items.length, fetchedAt: result.value.fetchedAt };
+      const count = items.filter((item) => item.platform === platform).length;
+      return { platform, state: "ok", count, fetchedAt: result.value.fetchedAt };
     }
     const error = result.reason;
     if (error instanceof SourceError) return { platform, state: error.state, count: 0, message: error.message };
@@ -29,8 +32,7 @@ export async function buildFeed(topics: string[]): Promise<FeedResponse> {
     return { platform, state: "unavailable", count: 0, message: "Something went wrong" };
   });
 
-  const lists = results.map((result) => (result.status === "fulfilled" ? result.value.items : []));
-  return { topics, items: mergeItems(lists), sources };
+  return { topics, items, sources };
 }
 
 /**

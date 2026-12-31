@@ -1,6 +1,7 @@
 import type { SourceState } from "./types";
 
 const TIMEOUT_MS = 8000;
+const RETRY_DELAY_MS = 500;
 
 /** A failure the UI can explain. The message is shown to readers, so it holds no secrets. */
 export class SourceError extends Error {
@@ -15,12 +16,11 @@ export class SourceError extends Error {
 }
 
 export async function fetchJson(url: string | URL, init: RequestInit = {}): Promise<unknown> {
-  let response: Response;
-  try {
-    response = await fetch(url, { ...init, cache: "no-store", signal: AbortSignal.timeout(TIMEOUT_MS) });
-  } catch (error) {
-    const timedOut = error instanceof Error && error.name === "TimeoutError";
-    throw new SourceError("unavailable", timedOut ? "No answer within 8 seconds" : "Could not connect");
+  let response = await request(url, init);
+  // Only a server fault may pass by itself. Repeating a refused request just uses more quota.
+  if (response.status >= 500) {
+    await new Promise((resolve) => setTimeout(resolve, RETRY_DELAY_MS));
+    response = await request(url, init);
   }
 
   const body: unknown = await response.json().catch(() => null);
@@ -29,6 +29,15 @@ export async function fetchJson(url: string | URL, init: RequestInit = {}): Prom
   const code = errorCode(body);
   if (response.status === 429) throw new SourceError("rate_limited", "Too many requests, try again soon", code);
   throw new SourceError("unavailable", `Answered with an error (${response.status})`, code);
+}
+
+async function request(url: string | URL, init: RequestInit): Promise<Response> {
+  try {
+    return await fetch(url, { ...init, cache: "no-store", signal: AbortSignal.timeout(TIMEOUT_MS) });
+  } catch (error) {
+    const timedOut = error instanceof Error && error.name === "TimeoutError";
+    throw new SourceError("unavailable", timedOut ? "No answer within 8 seconds" : "Could not connect");
+  }
 }
 
 /** YouTube nests its reason; Bluesky puts a string in `error`. */

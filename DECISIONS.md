@@ -16,3 +16,8 @@ Newest last. Each entry is a choice and the reason for it.
 12. **Bluesky posts from people who opted out of signed-out viewing are skipped.** The `!no-unauthenticated` label asks apps not to show an account to visitors who are not signed in. Our search is signed in, but our visitors are not.
 13. **The Bluesky session lives in memory.** Each serverless instance signs in once and renews when told the token expired. Storing tokens in the shared cache would save some logins, but would put credentials in a cache.
 14. **Bluesky videos show a still and link out.** They are HLS streams, which most browsers cannot play without an extra library.
+15. **YouTube items are exempt from the relevance and similar-text rules.** Its policies say not to modify search results. The feed drops a YouTube item only if the same link appears twice or it is older than 30 days, which the search already excludes. Ordering by time and mixing with other sources is presented as our feed, never as YouTube's results.
+16. **When two posts match, the older one stays.** It is more likely to be the original.
+17. **"Near-identical" means 85% of words in common**, ignoring links, for posts of six words or more. Shorter posts match by chance.
+18. **A source's count is what survives merging**, so the number on a filter matches what it shows.
+19. **The per-visitor limit is in memory: 30 requests a minute.** On serverless each instance counts alone, so it slows down a careless client but does not stop a determined one. A shared store would, at the cost of a database. The daily YouTube allowance is protected mainly by the cache.
