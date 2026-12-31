@@ -10,3 +10,6 @@ Newest last. Each entry is a choice and the reason for it.
 6. **Posts behind a content warning are hidden too**, not only those marked sensitive, because the warning would otherwise be lost.
 7. **The time slot is part of the cache key.** With `revalidate` alone, the first visitor after a quiet spell gets the old entry while a new one loads in the background. A slot makes old entries unreachable. The cost is that two searches either side of a slot boundary both reach the platform.
 8. **Filler words are only about freshness** (latest, newest, recent, update, updates, trending). "New" and "news" stay, because "New York" and "news" are real topics. A filler word typed alone is kept as the topic.
+9. **YouTube search is ordered by relevance within the last 7 days**, then the feed sorts by time. Ordering the search by date favours whatever was uploaded a minute ago, however weak the match.
+10. **Titles come from `videos.list`, not `search.list`.** Search returns HTML-escaped titles, and the details call is needed for durations anyway, at the same one unit.
+11. **No channel avatars or handles for YouTube.** They need a third call per feed. The card shows the channel name, a link and an initial.

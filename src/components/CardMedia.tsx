@@ -1,6 +1,7 @@
 "use client";
 
 import type { FeedItem, Media } from "@/lib/types";
+import { EmbedPlayer } from "./EmbedPlayer";
 
 const FRAME = "w-full rounded-lg bg-page object-cover";
 
@@ -27,6 +28,8 @@ function MediaView({ media, single }: { media: Media; single: boolean }) {
       return (
         <video controls preload="none" playsInline poster={media.preview} src={media.url} aria-label={media.alt || "Video"} className={`${FRAME} aspect-video`} />
       );
+    case "embed":
+      return <EmbedPlayer media={media} />;
     default:
       return null;
   }

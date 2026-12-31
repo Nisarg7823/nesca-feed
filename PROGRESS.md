@@ -1,5 +1,5 @@
 # Progress
 
-**Done:** phase 1 foundation, phase 2 Mastodon feed.
-**Next:** phase 3 (YouTube), see `docs/PLAN.md`.
-**Blocked:** nothing yet. Phases 3 and 4 need `YOUTUBE_API_KEY` and the two `BLUESKY_*` values for live checks.
+**Done:** phase 1 foundation, phase 2 Mastodon feed, phase 3 YouTube (code and unit tests).
+**Next:** phase 4 (Bluesky), see `docs/PLAN.md`.
+**Blocked:** live YouTube and Bluesky checks need `YOUTUBE_API_KEY`, `BLUESKY_HANDLE` and `BLUESKY_APP_PASSWORD`.
