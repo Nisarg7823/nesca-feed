@@ -2,10 +2,11 @@ import { unstable_cache } from "next/cache";
 import { SourceError } from "./http";
 import { mergeItems } from "./merge";
 import { mastodon } from "./providers/mastodon";
+import { youtube } from "./providers/youtube";
 import { normaliseTopics } from "./topics";
 import type { FeedItem, FeedResponse, Provider, SourceStatus } from "./types";
 
-const providers: Provider[] = [mastodon];
+const providers: Provider[] = [youtube, mastodon];
 
 type Fetched = { items: FeedItem[]; fetchedAt: string };
 
