@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { FILLER_WORDS, MAX_TOPICS, parseTopics } from "@/lib/topics";
 
 type Props = { topics: string[]; onChange: (topics: string[]) => void };
@@ -8,6 +8,7 @@ type Props = { topics: string[]; onChange: (topics: string[]) => void };
 export function TopicBar({ topics, onChange }: Props) {
   const [draft, setDraft] = useState("");
   const [note, setNote] = useState("");
+  const input = useRef<HTMLInputElement>(null);
 
   function add(event: React.FormEvent) {
     event.preventDefault();
@@ -25,6 +26,8 @@ export function TopicBar({ topics, onChange }: Props) {
   function remove(topic: string) {
     setNote("");
     onChange(topics.filter((other) => other !== topic));
+    // The button that had focus is about to go, so give keyboard users a place to continue.
+    input.current?.focus();
   }
 
   return (
@@ -34,6 +37,7 @@ export function TopicBar({ topics, onChange }: Props) {
           Add a topic
         </label>
         <input
+          ref={input}
           id="topic"
           value={draft}
           onChange={(event) => setDraft(event.target.value)}

@@ -55,7 +55,7 @@ function Items({ items, now }: { items: FeedItem[]; now: number }) {
   const [visible, setVisible] = useState(PAGE_SIZE);
   return (
     <>
-      <div className="grid gap-4">
+      <div className="grid grid-cols-1 gap-4">
         {items.slice(0, visible).map((item) => (
           <Card key={item.id} item={item} now={now} />
         ))}
