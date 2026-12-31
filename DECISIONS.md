@@ -13,3 +13,6 @@ Newest last. Each entry is a choice and the reason for it.
 9. **YouTube search is ordered by relevance within the last 7 days**, then the feed sorts by time. Ordering the search by date favours whatever was uploaded a minute ago, however weak the match.
 10. **Titles come from `videos.list`, not `search.list`.** Search returns HTML-escaped titles, and the details call is needed for durations anyway, at the same one unit.
 11. **No channel avatars or handles for YouTube.** They need a third call per feed. The card shows the channel name, a link and an initial.
+12. **Bluesky posts from people who opted out of signed-out viewing are skipped.** The `!no-unauthenticated` label asks apps not to show an account to visitors who are not signed in. Our search is signed in, but our visitors are not.
+13. **The Bluesky session lives in memory.** Each serverless instance signs in once and renews when told the token expired. Storing tokens in the shared cache would save some logins, but would put credentials in a cache.
+14. **Bluesky videos show a still and link out.** They are HLS streams, which most browsers cannot play without an extra library.
