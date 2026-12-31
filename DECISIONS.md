@@ -21,3 +21,5 @@ Newest last. Each entry is a choice and the reason for it.
 17. **"Near-identical" means 85% of words in common**, ignoring links, for posts of six words or more. Shorter posts match by chance.
 18. **A source's count is what survives merging**, so the number on a filter matches what it shows.
 19. **The per-visitor limit is in memory: 30 requests a minute.** On serverless each instance counts alone, so it slows down a careless client but does not stop a determined one. A shared store would, at the cost of a database. The daily YouTube allowance is protected mainly by the cache.
+20. **Removing a topic moves focus to the topic box.** The button that had focus disappears, which left keyboard users at the top of the page.
+21. **The YouTube key can be limited by API but not by address.** Requests come from Vercel's changing addresses, and browser-referrer limits do not apply to server calls. So the key should be restricted to YouTube Data API v3 only, and it stays on the server.

@@ -1,6 +1,6 @@
 # Phase plan
 
-One branch per phase, named `phase-N-name`. Each phase ends with lint, types, unit tests and a build passing, then a pull request merged into `main`. Vercel serves `main`.
+One branch per phase, named `phase-N-name`. Each phase ends with lint, types, unit tests and a build passing, then a pull request merged into `main`. `main` is then deployed to Vercel.
 
 | Phase | Branch | What it adds | Done when |
 |---|---|---|---|

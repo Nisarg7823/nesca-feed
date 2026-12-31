@@ -8,7 +8,7 @@ const FRAME = "w-full rounded-lg bg-page object-cover";
 export function CardMedia({ item }: { item: FeedItem }) {
   if (item.media.length === 0) return null;
   return (
-    <div className={`mt-3 grid gap-1.5 ${item.media.length > 1 ? "grid-cols-2" : ""}`}>
+    <div className={`mt-3 grid gap-1.5 ${item.media.length > 1 ? "grid-cols-2" : "grid-cols-1"}`}>
       {item.media.slice(0, 4).map((media, index) => (
         <MediaView key={index} media={media} single={item.media.length === 1} postUrl={item.url} />
       ))}
