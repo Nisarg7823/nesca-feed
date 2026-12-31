@@ -6,3 +6,7 @@ Newest last. Each entry is a choice and the reason for it.
 2. **YouTube and other sources share one feed, with each YouTube item labelled.** The developer policies forbid presenting mixed results *as YouTube search results*, and separately describe a page showing YouTube and other sources together, which must identify the YouTube items clearly. So every card carries its platform, and YouTube titles, thumbnails and links are shown unmodified.
 3. **NOTE.md is not in the repo.** It goes with the submission, where AI use is disclosed.
 4. **Commits use the GitHub no-reply address**, so no personal email is published here.
+5. **Post HTML becomes plain text on the server.** Rendering no remote HTML at all is simpler and safer than sanitising it in the page. The cost is that links inside a post are not clickable; "View original" covers that.
+6. **Posts behind a content warning are hidden too**, not only those marked sensitive, because the warning would otherwise be lost.
+7. **The time slot is part of the cache key.** With `revalidate` alone, the first visitor after a quiet spell gets the old entry while a new one loads in the background. A slot makes old entries unreachable. The cost is that two searches either side of a slot boundary both reach the platform.
+8. **Filler words are only about freshness** (latest, newest, recent, update, updates, trending). "New" and "news" stay, because "New York" and "news" are real topics. A filler word typed alone is kept as the topic.
