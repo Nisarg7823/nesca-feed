@@ -10,13 +10,13 @@ export function CardMedia({ item }: { item: FeedItem }) {
   return (
     <div className={`mt-3 grid gap-1.5 ${item.media.length > 1 ? "grid-cols-2" : ""}`}>
       {item.media.slice(0, 4).map((media, index) => (
-        <MediaView key={index} media={media} single={item.media.length === 1} />
+        <MediaView key={index} media={media} single={item.media.length === 1} postUrl={item.url} />
       ))}
     </div>
   );
 }
 
-function MediaView({ media, single }: { media: Media; single: boolean }) {
+function MediaView({ media, single, postUrl }: { media: Media; single: boolean; postUrl: string }) {
   const shape = single ? "max-h-[28rem]" : "aspect-square";
   switch (media.kind) {
     case "image":
@@ -30,7 +30,15 @@ function MediaView({ media, single }: { media: Media; single: boolean }) {
       );
     case "embed":
       return <EmbedPlayer media={media} />;
-    default:
-      return null;
+    case "still":
+      return (
+        <a href={postUrl} target="_blank" rel="noopener noreferrer" className="relative block">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={media.preview} alt={media.alt} loading="lazy" referrerPolicy="no-referrer" className={`${FRAME} ${shape}`} />
+          <span className="absolute bottom-2 left-2 rounded-md bg-black/75 px-2 py-1 text-sm text-white">
+            Watch on the original site
+          </span>
+        </a>
+      );
   }
 }

@@ -1,12 +1,13 @@
 import { unstable_cache } from "next/cache";
 import { SourceError } from "./http";
 import { mergeItems } from "./merge";
+import { bluesky } from "./providers/bluesky";
 import { mastodon } from "./providers/mastodon";
 import { youtube } from "./providers/youtube";
 import { normaliseTopics } from "./topics";
 import type { FeedItem, FeedResponse, Provider, SourceStatus } from "./types";
 
-const providers: Provider[] = [youtube, mastodon];
+const providers: Provider[] = [youtube, mastodon, bluesky];
 
 type Fetched = { items: FeedItem[]; fetchedAt: string };
 
