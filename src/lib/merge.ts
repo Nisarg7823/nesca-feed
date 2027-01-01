@@ -3,6 +3,8 @@ import type { FeedItem, Platform } from "./types";
 
 const MAX_AGE_MS = 30 * 86_400_000;
 const MAX_IN_A_ROW = 2;
+/** With items waiting, every platform appears at least once in this many places. */
+const MAX_WAIT = 5;
 /** Share of words two posts must have in common to count as the same post. */
 const SAME_TEXT = 0.85;
 /** Shorter texts, such as "Happy new year", match by chance. */
@@ -61,16 +63,21 @@ function overlap(a: Set<string>, b: Set<string>) {
 }
 
 /**
- * Allows two items in a row from one platform while others still have some.
- * Without this, a day of Mastodon posts would bury every video.
+ * Takes the newest item each time, with two exceptions while several platforms have items:
+ * a platform gets at most two places in a row, and never waits longer than five places.
+ * Without the second rule, two busy platforms take turns and bury the third.
  */
 function limitRuns(sorted: FeedItem[]): FeedItem[] {
   const waiting = [...sorted];
   const feed: FeedItem[] = [];
   while (waiting.length > 0) {
     const blocked = runPlatform(feed);
-    const next = waiting.findIndex((item) => item.platform !== blocked);
-    feed.push(...waiting.splice(Math.max(next, 0), 1));
+    const recent = feed.slice(1 - MAX_WAIT).map((item) => item.platform);
+    const overdue =
+      recent.length === MAX_WAIT - 1 ? waiting.findIndex((item) => !recent.includes(item.platform)) : -1;
+    const allowed = waiting.findIndex((item) => item.platform !== blocked);
+    const next = overdue >= 0 ? overdue : Math.max(allowed, 0);
+    feed.push(...waiting.splice(next, 1));
   }
   return feed;
 }

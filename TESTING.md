@@ -1,10 +1,10 @@
 # Testing
 
-Run on 31 December 2026. "Live" is https://nesca-feed.vercel.app. Only checks that were actually run are marked as passing.
+Run on 31 December 2026 and 1 January 2027. "Live" is https://nesca-feed.vercel.app. Only checks that were actually run are marked as passing.
 
 ## Automated
 
-`npm test`: 42 tests pass. They cover topic parsing, the three normalisers, session renewal, retries, the visitor limit and the merge function. Mock data exists only here.
+`npm test`: 43 tests pass. They cover topic parsing, the three normalisers, session renewal, retries, the visitor limit and the merge function. Mock data exists only here.
 
 ## Real data, Mastodon
 
@@ -31,10 +31,26 @@ Run on 31 December 2026. "Live" is https://nesca-feed.vercel.app. Only checks th
 | YouTube key refused by Google, Bluesky login refused | Pass, both "unavailable", Mastodon still shows 40 items |
 | More than 30 requests in a minute | Pass, 429 with the time to wait |
 
+## All three sources together, local, 1 January 2027
+
+| Check | Result |
+|---|---|
+| `AI` | Pass: YouTube 25, Mastodon 34, Bluesky 23 |
+| `AI` and `robotics` | Pass: 25, 34, 55 |
+| `cricket` | Pass: 25, 40, 27 |
+| "latest AI updates" becomes `AI` | Pass |
+| Nonsense tag | Pass, no items and no errors |
+| Same tags again, and in another order | Pass: same YouTube fetch time, so no new search |
+| Each source off in turn | Pass, the other two still fill the feed |
+| Videos near the top of the mixed feed | Failed (about place 33), then fixed (place 5) |
+| Video plays in the page, started by keyboard | Pass, and nothing loads from YouTube before that |
+| Filter by source, 390 px frame | Pass |
+| 4 random YouTube cards against the originals | Pass: title, creator, link, time and duration |
+| 4 random Bluesky cards against the originals | Pass: text, creator, link and time |
+
 ## Not run yet
 
-- YouTube with a valid key: results, durations, playback, quota use on a repeated search, 5 cards against originals
-- Bluesky with a valid app password: results, session reuse, access from the deployment
-- The merged order with real items from two or more platforms
+- YouTube and Bluesky from the deployment, where the keys are not set yet
 - Turning off each source in turn on the deployment
+- Renewing a real expired Bluesky session (covered by a unit test only)
 - A screen reader pass

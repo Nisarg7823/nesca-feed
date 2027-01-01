@@ -36,6 +36,14 @@ describe("mergeItems", () => {
     expect(platforms(merge(posts, videos))).toBe("mmymmymm");
   });
 
+  it("does not let two busy platforms bury a slower one", () => {
+    const busy = (platform: Platform) => Array.from({ length: 10 }, (_, index) => item(platform, index / 10));
+    const videos = [100, 200].map((hours) => item("youtube", hours));
+    const order = platforms(merge(busy("mastodon"), busy("bluesky"), videos));
+    expect(order.indexOf("y")).toBe(4);
+    expect(order.lastIndexOf("y")).toBe(9);
+  });
+
   it("drops posts that do not mention a topic, but keeps every YouTube result", () => {
     const text = "She said it rained";
     expect(platforms(merge([item("mastodon", 1, { text })], [item("bluesky", 1, { text })], [item("youtube", 1, { text })]))).toBe("y");

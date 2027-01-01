@@ -1,7 +1,7 @@
 # Progress
 
-**Done:** all six phases in `docs/PLAN.md`. The app is live at https://nesca-feed.vercel.app with Mastodon working.
+**Done:** all six phases in `docs/PLAN.md`. All three sources pass with real data locally. The live site at https://nesca-feed.vercel.app runs with Mastodon only.
 
-**Next:** once the keys are set, run the "Not run yet" list in `TESTING.md` and record the results.
+**Next:** run the "Not run yet" list in `TESTING.md` on the deployment and record the results.
 
-**Blocked:** `YOUTUBE_API_KEY`, or `BLUESKY_HANDLE` and `BLUESKY_APP_PASSWORD`, are not set locally or on Vercel. At least one is needed to meet the two-platform requirement.
+**Blocked:** `YOUTUBE_API_KEY`, `BLUESKY_HANDLE` and `BLUESKY_APP_PASSWORD` must be added to the Vercel project (Production), then redeploy.
